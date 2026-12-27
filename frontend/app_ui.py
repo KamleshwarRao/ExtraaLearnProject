@@ -1,11 +1,13 @@
 import streamlit as st
 import requests
 import json
+import os
 
 st.set_page_config(page_title="ExtraaLearn Lead Conversion Predictor", layout="centered")
 st.title("🎓 ExtraaLearn Lead Conversion Predictor")
 
-API_URL = "http://localhost:5000/predict"
+# Fallback to localhost if environment variable is not defined
+API_URL = os.environ.get("BACKEND_URL", "http://localhost:5000/predict")
 
 with st.form("lead_form"):
     st.header("Lead Characteristics")
@@ -20,7 +22,7 @@ with st.form("lead_form"):
         time_spent_on_website = st.number_input("Time Spent on Website (seconds)", min_value=0, max_value=10000, value=500, step=10)
         page_views_per_visit = st.number_input("Page Views per Visit", min_value=0.0, max_value=50.0, value=3.0, step=0.1)
         last_activity = st.selectbox("Last Activity", ["Email Activity", "Phone Activity", "Website Activity"])
-    
+
     st.subheader("Marketing Channels & Outreach")
     col3, col4 = st.columns(2)
     with col3:
@@ -30,7 +32,7 @@ with st.form("lead_form"):
     with col4:
         educational_channels = st.selectbox("Heard via Educational Forums/Channels", ["No", "Yes"])
         referral = st.selectbox("Heard via Referral", ["No", "Yes"])
-    
+
     submit_btn = st.form_submit_button("Predict Conversion Status")
 
 if submit_btn:
@@ -57,4 +59,4 @@ if submit_btn:
         else:
             st.error(f"Backend API error: {response.text}")
     except Exception as e:
-        st.error(f"Could not connect to the backend: {e}")
+        st.error(f"Could not connect to the backend ({API_URL}): {e}")
