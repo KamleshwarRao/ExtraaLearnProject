@@ -10,5 +10,7 @@ services:
       context: ./frontend
     ports:
       - "8501:8501"
+    environment:
+      - BACKEND_URL=http://backend:5000/predict
     depends_on:
       - backend
